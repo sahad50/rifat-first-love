@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Universe ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #120b18;
+  color: #fff0f6;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+:root {
+  --pink: #ff9bc8;
+  --soft: #e9c5d6;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 22px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 20%, #552442, transparent 40%),
+    radial-gradient(circle at 80% 80%, #34204c, transparent 40%),
+    #120b18;
+  animation: fade .8s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes fade {
+  from {opacity:0; transform:translateY(10px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 65px);
+  font-weight: normal;
+  margin: 20px 0;
+}
+
+h2 {
+  font-size: 34px;
+  font-weight: normal;
+  color: var(--pink);
+  margin-bottom: 20px;
+}
+
+p {
+  line-height: 1.8;
+  color: var(--soft);
+  font-size: 17px;
+}
+
+.heart {
+  color: var(--pink);
+  text-shadow: 0 0 20px #ff5ca8;
+}
+
+button {
+  margin: 25px 5px 0;
+  padding: 14px 25px;
+  border: 1px solid #ffafd2;
+  border-radius: 50px;
+  background: linear-gradient(120deg,#ffc0dc,#ff83b8);
+  color: #29101e;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.small {
+  font: 11px Arial;
+  letter-spacing: 4px;
+  color: var(--pink);
+  text-transform: uppercase;
+}
+
+/* PHOTO GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 13px;
+  width: 100%;
+  max-width: 500px;
+  margin-top: 25px;
+}
+
+.photo {
+  aspect-ratio: 3/4;
+  border: 1px solid #ff9bc855;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #ffffff0c;
+  position: relative;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e9c5d6;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.photo:has(img[src]:not([src=""])) span {
+  display: none;
+}
+
+/* LETTER */
+
+.letter {
+  max-width: 600px;
+  text-align: left;
+  padding: 28px;
+  border: 1px solid #ffffff25;
+  background: #ffffff0b;
+  border-radius: 20px;
+  line-height: 2;
+  font-size: 17px;
+  color: var(--soft);
+}
+
+.letter p {
+  margin-bottom: 18px;
+}
+
+.signature {
+  color: var(--pink);
+  text-align: right;
+  font-style: italic;
+}
+
+/* COUNTDOWN */
+
+#timer {
+  font: clamp(35px, 9vw, 55px) Arial;
+  color: white;
+  margin: 30px 0;
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px #ff72b5;
+}
+
+/* ENVELOPE */
+
+.envelope {
+  width: 220px;
+  height: 145px;
+  margin: 35px auto;
+  background: #e88ab3;
+  border-radius: 8px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 0 35px #ff70b555;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-top: 85px solid #ffb5d2;
+  z-index: 2;
+}
+
+.seal {
+  position: absolute;
+  z-index: 3;
+  top: 55px;
+  left: 90px;
+  font-size: 35px;
+}
+
+.secret {
+  display: none;
+  max-width: 550px;
+  padding: 25px;
+  border-radius: 18px;
+  background: #ffffff10;
+  border: 1px solid #ff9bc855;
+  margin-top: 20px;
+  line-height: 1.9;
+  animation: fade 1s ease;
+}
+
+.secret.show {
+  display: block;
+}
+
+footer {
+  margin-top: 30px;
+  color: #b28b9e;
+  font: 10px Arial;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: WELCOME -->
+
+<section class="page active" id="page1">
+
+  <div class="small">A little surprise for someone special</div>
+
+  <h1>
+    Hey, my<br>
+    <span class="heart">Princess ♡</span>
+  </h1>
+
+  <p>
+    Before this year ends,<br>
+    I have something for you...
+  </p>
+
+  <button onclick="nextPage(2)">
+    Open your surprise ♡
+  </button>
+
+  <footer>MADE WITH LOVE</footer>
+
+</section>
+
+
+<!-- PAGE 2: OUR MEMORIES -->
+
+<section class="page" id="page2">
+
+  <div class="small">Chapter 01 · Our memories</div>
+
+  <h2>Little moments, forever memories ♡</h2>
+
+  <p>
+    Every picture has a story.<br>
+    And my favourite stories are with you.
+  </p>
+
+  <div class="gallery">
+
+    <!-- ADD YOUR PHOTOS HERE -->
+
+    <div class="photo">
+      <span>Our picture 01 ♡</span>
+      <img src="rifat1.jpeg" alt="Our memory 1">
+    </div>
+
+    <div class="photo">
+      <span>Our picture 02 ♡</span>
+      <img src="rifat2.jpeg" alt="Our memory 2">
+    </div>
+
+    <div class="photo">
+      <span>Our picture 03 ♡</span>
+      <img src="rifat3.jpeg" alt="Our memory 3">
+    </div>
+
+    <div class="photo">
+      <span>Our picture 04 ♡</span>
+      <img src="rifat4.JPEG" alt="Our memory 4">
+    </div>
+
+  </div>
+
+  <button onclick="nextPage(3)">
+    There's more for you →
+  </button>
+
+</section>
+
+
+<!-- PAGE 3: ROMANTIC LETTER -->
+
+<section class="page" id="page3">
+
+  <div class="small">Chapter 02 · From my heart</div>
+
+  <h2>A letter for you 💌</h2>
+
+  <div class="letter">
+
+    <p>My love,</p>
+
+    <p>
+      Another year is coming to an end.
+      And when I look back, I realise how
+      many little moments became special
+      simply because you were part of them.
+    </p>
+
+    <p>
+      We laughed, we argued, we misunderstood
+      each other sometimes, and we made
+      memories that I never want to forget.
+    </p>
+
+    <p>
+      I know I am not perfect. Sometimes I
+      make mistakes, sometimes I fail to
+      understand you. But one thing I want
+      you to know is that you mean so much
+      to me.
+    </p>
+
+    <p>
+      I don't need a perfect year.
+      I just want more moments with you.
+      More laughter, more adventures,
+      more silly conversations and more love.
+    </p>
+
+    <p class="signature">
+      Yours, always. ♡
+    </p>
+
+  </div>
+
+  <button onclick="nextPage(4)">
+    Let's welcome 2027 →
+  </button>
+
+</section>
+
+
+<!-- PAGE 4: COUNTDOWN -->
+
+<section class="page" id="page4">
+
+  <div class="small">Chapter 03 · A new beginning</div>
+
+  <h1>Our next chapter <span class="heart">♡</span></h1>
+
+  <p>
+    Another year, another chance<br>
+    to make beautiful memories together.
+  </p>
+
+  <div id="timer">00:00:00</div>
+
+  <h2 id="newYearText"></h2>
+
+  <p>
+    My wish for this year?<br>
+    More of you. More of us.
+  </p>
+
+  <button onclick="nextPage(5)">
+    One last surprise... ♡
+  </button>
+
+</section>
+
+
+<!-- PAGE 5: FINAL SURPRISE -->
+
+<section class="page" id="page5">
+
+  <div class="small">The final chapter</div>
+
+  <h2>Something I kept for you...</h2>
+
+  <p>
+    There's one last thing<br>
+    I want you to read.
+  </p>
+
+  <div class="envelope" onclick="openLetter()">
+    <div class="seal">♥</div>
+  </div>
+
+  <p id="tapText">Tap the envelope to open ♡</p>
+
+  <div class="secret" id="secretLetter">
+
+    <h2>My favourite person ❤️</h2>
+
+    <p>
+      If I could make one wish for this new year,
+      it would be to see you happy.
+    </p>
+
+    <p>
+      I want to be there for your good days,
+      your bad days, your dreams and your little
+      victories.
+    </p>
+
+    <p>
+      No matter how many years pass,
+      I hope I never stop finding new reasons
+      to fall in love with you.
+    </p>
+
+    <p>
+      Thank you for being my favourite part
+      of this little universe.
+    </p>
+
+    <h2>I love you. ♡</h2>
+
+    <p class="signature">
+      Happy New Year, my majesty 👀
+    </p>
+
+  </div>
+
+</section>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function nextPage(number) {
+
+  document.querySelectorAll(".page")
+    .forEach(page => page.classList.remove("active"));
+
+  document.getElementById("page" + number)
+    .classList.add("active");
+
+  window.scrollTo(0,0);
+
+}
+
+
+// COUNTDOWN: BANGLADESH TIME
+
+const target = new Date(
+  "2027-01-01T00:00:00+06:00"
+).getTime();
+
+function updateCountdown() {
+
+  const now = Date.now();
+  const difference = target - now;
+
+  if (difference <= 0) {
+
+    document.getElementById("timer").innerText =
+      "HAPPY NEW YEAR ♡";
+
+    document.getElementById("newYearText").innerText =
+      "Welcome 2027 ❤️";
+
+    return;
+  }
+
+  const hours = Math.floor(difference / 3600000);
+  const minutes = Math.floor(
+    (difference % 3600000) / 60000
+  );
+
+  const seconds = Math.floor(
+    (difference % 60000) / 1000
+  );
+
+  document.getElementById("timer").innerText =
+    String(hours).padStart(2,"0") + ":" +
+    String(minutes).padStart(2,"0") + ":" +
+    String(seconds).padStart(2,"0");
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+
+// FINAL ENVELOPE
+
+function openLetter() {
+
+  document.getElementById("secretLetter")
+    .classList.add("show");
+
+  document.getElementById("tapText").innerText =
+    "A little piece of my heart, just for you ♡";
+
+}
+
+</script>
+
+</body>
+</html>
